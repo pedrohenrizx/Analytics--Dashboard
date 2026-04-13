@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade to Pro - CustomerFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 hidden" id="upgrade-body">
+
+    <nav class="p-4 bg-white dark:bg-gray-800 shadow flex justify-between items-center">
+        <h1 class="text-xl font-bold"><a href="/dashboard">← Back to Dashboard</a></h1>
+        <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-full">🌓</button>
+    </nav>
+
+    <main class="container mx-auto mt-10 p-4 max-w-lg">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded shadow">
+            <h2 class="text-2xl font-bold mb-4 text-center">Upgrade to Pro</h2>
+            <p class="text-center mb-6 text-gray-600 dark:text-gray-300">Unlock all features for just <strong>R$ 5,00/month</strong></p>
+
+            <div id="paymentBrick_container"></div>
+
+            <div id="payment-success" class="hidden text-green-500 font-bold text-center mt-4">
+                Payment successful! Upgrading your account...
+            </div>
+            <div id="payment-error" class="hidden text-red-500 font-bold text-center mt-4">
+                Payment failed. Please try again.
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+    <script src="/js/payment.js"></script>
+</body>
+</html>

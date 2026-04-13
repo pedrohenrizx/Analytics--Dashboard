@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomerFlow Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <nav class="p-4 bg-white dark:bg-gray-800 shadow flex justify-between items-center">
+        <h1 class="text-xl font-bold">CustomerFlow</h1>
+        <div class="flex items-center space-x-4">
+            <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-full">🌓</button>
+            <button id="login-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Login with Google
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-10 p-4 text-center">
+        <h2 class="text-4xl font-extrabold mb-4">Transform Raw Data into Actionable Insights</h2>
+        <p class="text-lg mb-8 text-gray-600 dark:text-gray-300">
+            A free, powerful, and accessible customer management dashboard.
+            Upgrade to Pro for full reports and downloads.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div class="p-6 bg-white dark:bg-gray-800 rounded shadow">
+                <h3 class="text-xl font-bold mb-2">Real-time Overview</h3>
+                <p>Track KPIs like active customers, conversion rates, and retention.</p>
+            </div>
+            <div class="p-6 bg-white dark:bg-gray-800 rounded shadow">
+                <h3 class="text-xl font-bold mb-2">Advanced Segmentation</h3>
+                <p>Classify customers by location, frequency, and value.</p>
+            </div>
+            <div class="p-6 bg-white dark:bg-gray-800 rounded shadow">
+                <h3 class="text-xl font-bold mb-2">Satisfaction Monitoring</h3>
+                <p>Integrate NPS and analyze customer sentiments seamlessly.</p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-gray-600 dark:text-gray-400">
+            <p>Need help? Contact us:</p>
+            <p>Email: <a href="mailto:pedrohenri.craftmourazx@gmail.com" class="text-blue-500">pedrohenri.craftmourazx@gmail.com</a></p>
+            <p>WhatsApp: <a href="https://wa.me/5522992685896" class="text-blue-500">(22) 99268-5896</a></p>
+        </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

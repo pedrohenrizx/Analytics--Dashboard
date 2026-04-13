@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CustomerFlow Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 hidden" id="dashboard-body">
+
+    <nav class="p-4 bg-white dark:bg-gray-800 shadow flex justify-between items-center">
+        <h1 class="text-xl font-bold">Dashboard</h1>
+        <div class="flex items-center space-x-4">
+            <span id="user-info" class="text-sm"></span>
+            <span id="plan-badge" class="px-2 py-1 text-xs font-bold rounded bg-gray-500 text-white">FREE</span>
+            <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-full">🌓</button>
+            <button id="logout-btn" class="text-red-500 hover:text-red-700">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-6 p-4">
+
+        <div id="upgrade-banner" class="mb-6 p-4 bg-yellow-100 dark:bg-yellow-800 text-yellow-800 dark:text-yellow-100 rounded hidden flex justify-between items-center">
+            <span>You are on the FREE plan. Upgrade to PRO to unlock full reports and unlimited downloads.</span>
+            <a href="/upgrade" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Upgrade Now (R$ 5,00)</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="p-4 bg-white dark:bg-gray-800 rounded shadow text-center">
+                <p class="text-sm text-gray-500">Active Customers</p>
+                <p class="text-2xl font-bold">1,204</p>
+            </div>
+            <div class="p-4 bg-white dark:bg-gray-800 rounded shadow text-center">
+                <p class="text-sm text-gray-500">Conversion Rate</p>
+                <p class="text-2xl font-bold">14.2%</p>
+            </div>
+            <div class="p-4 bg-white dark:bg-gray-800 rounded shadow text-center">
+                <p class="text-sm text-gray-500">Avg. Revenue</p>
+                <p class="text-2xl font-bold">$125.00</p>
+            </div>
+            <div class="p-4 bg-white dark:bg-gray-800 rounded shadow text-center">
+                <p class="text-sm text-gray-500">Retention</p>
+                <p class="text-2xl font-bold">89%</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+                <h3 class="text-lg font-bold mb-4">Customer Growth</h3>
+                <canvas id="growthChart"></canvas>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-4 rounded shadow relative">
+                <h3 class="text-lg font-bold mb-4">Advanced Reports</h3>
+                <div id="pro-reports-overlay" class="absolute inset-0 bg-white/80 dark:bg-gray-800/80 flex flex-col items-center justify-center hidden backdrop-blur-sm">
+                    <p class="mb-4 font-bold">Pro Feature Locked</p>
+                    <a href="/upgrade" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">Upgrade to Pro</a>
+                </div>
+                <ul class="list-disc pl-5 space-y-2 text-gray-600 dark:text-gray-300">
+                    <li>Heatmaps & Navigation patterns</li>
+                    <li>Predictive churn analysis</li>
+                    <li>Export to PDF/Excel (Unlimited)</li>
+                    <li>Direct Support (Email & WhatsApp)</li>
+                </ul>
+                <button id="download-report-btn" class="mt-4 border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-4 py-2 rounded w-full transition-colors hidden">Download Report</button>
+                <div id="pro-contact-options" class="mt-4 flex flex-col space-y-2 hidden">
+                    <a href="mailto:pedrohenri.craftmourazx@gmail.com" class="bg-blue-600 hover:bg-blue-700 text-white text-center py-2 px-4 rounded">Email Support</a>
+                    <a href="https://wa.me/5522992685896" target="_blank" class="bg-green-500 hover:bg-green-600 text-white text-center py-2 px-4 rounded">WhatsApp Support</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+    <script>
+        // Mock Chart data
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Customers',
+                    data: [500, 600, 800, 850, 1000, 1204],
+                    borderColor: 'rgb(59, 130, 246)',
+                    tension: 0.1
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
